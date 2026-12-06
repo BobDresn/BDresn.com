@@ -36,11 +36,11 @@ jobs:
       - name: Run tests
         run: node --test tests/
 
-      - name: Assemble site (skip docs, tests and templates)
+      - name: Assemble site (skip docs, tests, templates and the hidden .archive)
         run: |
           mkdir _site
           rsync -a ./ _site/ \
-            --exclude '.git' --exclude '.github' --exclude '.claude' --exclude '_site' \
+            --exclude '.git' --exclude '.github' --exclude '.claude' --exclude '.archive' --exclude '_site' \
             --exclude 'docs' --exclude 'tests' --exclude 'templates' \
             --exclude '*.md' --exclude '.DS_Store' --exclude '.gitignore'
 
