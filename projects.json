@@ -1,0 +1,34 @@
+[
+  {
+    "id": "circle-game",
+    "title": "Circle Game",
+    "date": "2026-12-03",
+    "type": "wasm",
+    "status": "live",
+    "tagline": "Dodge the circles. Survive as long as you can.",
+    "description": "My first game in a low-level language. Built in Rust with the Bevy engine and compiled to WebAssembly so it runs right in your browser. Four difficulty modes, including a Hardcore mode where enemies keep multiplying and speeding up, plus local two-player on one keyboard.",
+    "tech": ["Rust", "Bevy", "WebAssembly"],
+    "controls": ["WASD / Arrow keys: move", "Esc or P: pause", "2 players: P1 WASD, P2 arrows"],
+    "playUrl": "https://bobdresn.github.io/Circle_Game/",
+    "repoUrl": "https://github.com/BobDresn/Circle_Game",
+    "aspect": "16/9"
+  },
+  {
+    "id": "music-player",
+    "title": "Music Player",
+    "type": "web",
+    "status": "coming-soon",
+    "tagline": "A music player that runs in the browser.",
+    "description": "This project is on its way. Check back soon to try it out.",
+    "tech": []
+  },
+  {
+    "id": "unity-game",
+    "title": "Unity Game",
+    "type": "unity",
+    "status": "coming-soon",
+    "tagline": "A Unity WebGL game, currently in development.",
+    "description": "This game is being built in Unity and will be playable here as a WebGL build.",
+    "tech": ["Unity", "C#", "WebGL"]
+  }
+]

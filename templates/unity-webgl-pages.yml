@@ -1,0 +1,52 @@
+# Copy to <your-unity-repo>/.github/workflows/pages.yml
+# Publishes a Unity WebGL build that you made in the Unity editor and committed
+# to the repo (default folder: WebGLBuild/) to https://<user>.github.io/<repo>/
+#
+# In Unity: File → Build Settings → WebGL → Build, choose the WebGLBuild folder.
+# Player Settings → Publishing Settings:
+#   - Compression Format: Brotli or Gzip  AND  "Decompression Fallback" ON
+#     (GitHub Pages can't send the Content-Encoding header Unity otherwise needs)
+#   - or Compression Format: Disabled
+# Keep every file under 100 MB (GitHub's per-file limit).
+#
+# Then in the repo: Settings → Pages → Source: "GitHub Actions".
+name: Deploy Unity WebGL build to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["WebGLBuild/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+env:
+  BUILD_DIR: WebGLBuild
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Check the build is there
+        run: test -f "$BUILD_DIR/index.html" || (echo "No $BUILD_DIR/index.html — build WebGL from Unity first" && exit 1)
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.BUILD_DIR }}
+      - id: deployment
+        uses: actions/deploy-pages@v4
