@@ -14,11 +14,11 @@
     "aspect": "16/9"
   },
   {
-    "id": "music-player",
-    "title": "Music Player",
+    "id": "audio-visualizer",
+    "title": "Audio Visualizer",
     "type": "web",
     "status": "coming-soon",
-    "tagline": "A music player that runs in the browser.",
+    "tagline": "Music brought to life with real-time visuals in the browser.",
     "description": "This project is on its way. Check back soon to try it out.",
     "tech": []
   },
