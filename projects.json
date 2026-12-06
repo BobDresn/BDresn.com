@@ -16,11 +16,16 @@
   {
     "id": "audio-visualizer",
     "title": "Audio Visualizer",
-    "type": "web",
-    "status": "coming-soon",
+    "date": "2026-12-05",
+    "type": "wasm",
+    "status": "live",
     "tagline": "Music brought to life with real-time visuals in the browser.",
-    "description": "This project is on its way. Check back soon to try it out.",
-    "tech": []
+    "description": "A music player that turns any song into a live, pulsing visualization. Written in C++ with SDL2, Dear ImGui and miniaudio, with its own FFT-based analyzer, and compiled to WebAssembly with Emscripten. Open an MP3, WAV, FLAC or OGG file (or drag one onto the player) and switch between circle, curved and flat bases with curve, bar or fuzzy pulses.",
+    "tech": ["C++", "SDL2", "Dear ImGui", "miniaudio", "WebAssembly"],
+    "controls": ["Open... or drag a song in", "Space: play / pause", "← / →: seek 5 s", "B / P / C: base, pulse, color", "F: fullscreen"],
+    "playUrl": "https://bobdresn.github.io/AudioVis/",
+    "repoUrl": "https://github.com/BobDresn/AudioVis",
+    "aspect": "16/9"
   },
   {
     "id": "unity-game",
