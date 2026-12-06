@@ -28,13 +28,13 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Check projects.json is valid
         run: node -e "JSON.parse(require('fs').readFileSync('projects.json','utf8'))"
 
       - name: Run tests
-        run: node --test tests/
+        run: node --test "tests/*.test.mjs"
 
       - name: Assemble site (skip docs, tests, templates and the hidden .archive)
         run: |

@@ -83,4 +83,4 @@ Each playable project lives in its own GitHub repo with Pages turned on, at
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. Tests for the sorting and filtering logic: `node --test tests/`.
+Then open http://localhost:8000. Tests for the sorting and filtering logic: `node --test "tests/*.test.mjs"`.
